@@ -1,0 +1,199 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[left=0.75in,top=0.6in,right=0.75in,bottom=0.6in]{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fontawesome}
+
+% Custom colors
+\definecolor{darkblue}{rgb}{0.0, 0.0, 0.55}
+
+% Hyperlink setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkblue,
+    filecolor=darkblue,
+    urlcolor=darkblue,
+}
+
+% Section formatting
+\titleformat{\section}{
+  \vspace{-2pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-3pt}]
+
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-1pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-1pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-3pt}
+}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*,label={},itemsep=2pt]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[itemsep=1pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-3pt}}
+
+\begin{document}
+
+%----------HEADING-----------------
+\begin{center}
+    \textbf{\Huge \scshape Md. Touhidul Islam} \\ \vspace{1pt}
+    \small \faPhone \ +13527215852 $\bullet$ \faEnvelope \ \href{mailto:mdtouhidul.islam@ufl.edu}{mdtouhidul.islam@ufl.edu} $\bullet$ \faEnvelope \ \href{mailto:touhid1.6021@gmail.com}{touhid1.6021@gmail.com} \\
+    \faLinkedin \ \href{https://www.linkedin.com/in/touhid31416/}{LinkedIn} $\bullet$
+    \faGithub \ \href{https://github.com/touhid314}{GitHub}
+\end{center}
+
+
+%-----------EDUCATION-----------------
+\section{EDUCATION}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {University of Florida, \textmd{Gainesville, FL, USA}}{Aug 2025 -- Present}
+      {Doctor of Philosophy in Electrical and Computer Engineering}{}
+      \resumeItemListStart
+        \resumeItem{Supervisor: Dr. Farimah Farahmandi}
+      \resumeItemListEnd
+      
+    \resumeSubheading
+      {\begin{tabular}[t]{@{}l@{}}\textbf{Bangladesh University of Engineering and Technology (BUET)} \\ \end{tabular}}{Apr 2019 -- Jul 2024}
+      {Bachelor of Science (B.Sc) in Electrical and Electronic Engineering}{}
+      \resumeItemListStart
+        \resumeItem{CGPA : 3.81/4.00}
+        \resumeItem{Thesis: Attention Gated 3D Fusion Network for Multi Perspective Brain MRI Lesion Segmentation}
+        \resumeItem{Research Supervisor: Dr. Shaikh Anowarul Fattah}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+
+%-----------RESEARCH INTERESTS-----------------
+\section{RESEARCH INTERESTS}
+ \begin{itemize}[leftmargin=0.15in, label={}, itemsep=3pt]
+    \small{\item{
+     Artificial Intelligence, Large Language Model, AI in Electronic Design, Computer Vision 
+    }}
+ \end{itemize}
+
+%-----------PUBLICATIONS-----------------
+\section{PUBLICATIONS}
+  \resumeSubHeadingListStart
+    \item\small{
+      \textbf{M. T. Islam}, A. A. Taki and S. A. Fattah, "Attention Gated Multi-Axial Fusion Network for Brain MRI Lesion Segmentation," \textit{2024 6th International Conference on Electrical Engineering and Information \& Communication Technology (ICEEICT)}, Dhaka, Bangladesh, 2024, pp. 1384-1389. \href{https://ieeexplore.ieee.org/document/10534354}{[view paper]}
+    }
+    \item\small{
+      \textbf{M. T. Islam}, M. A. M. Chowdhury, S. Salekin, A. T. Maung, A. A. Taki, and H. Imtiaz, "Contextual Checkerboard Denoise – A Novel Neural Network-Based Approach for Classification-Aware OCT Image Denoising," \textit{submitted at Multidimensional Systems and Signal Processing}, 2024. \href{https://arxiv.org/abs/2411.19549}{[view preprint]}
+    }
+    \item\small{
+      \textbf{M. T. Islam}, M. A. Chowdhury, M. Hasan, A. Quadir and L. Aktar, (2024), “Ophthalmic Biomarker Detection with Parallel Prediction of Transformer and Convolutional Architecture,” \textit{ArXiv}. \href{https://arxiv.org/abs/2409.17788}{[view paper]}
+    }
+    \item\small{
+      \textbf{Blogs:} \href{https://medium.com/@touhid3.1416}{medium.com/@touhid3.1416}
+    }
+  \resumeSubHeadingListEnd
+
+%-----------HONORS AND AWARDS-----------------
+\section{HONORS AND AWARDS}
+  \resumeItemListStart
+    \resumeItem{First Runner Up, 2023 IEEE Video and Image Processing (VIP) Cup \hfill 2023 \\ Organized by OLIVES Lab, Georgia Institute of Technology \\ at International Conference on Image Processing (ICIP) 2023 \href{https://alregib.ece.gatech.edu/competitions/2023-vip-cup/}{[competition site]}}
+    \resumeItem{BUET Dean's list (Level 2, Term 2) \hfill 2022}
+    \resumeItem{University Merit List Scholarship (Level 2) \hfill 2022}
+  \resumeItemListEnd
+
+%-----------PROFESSIONAL EXPERIENCE-----------------
+\section{PROFESSIONAL EXPERIENCE}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {University of Florida, \textmd{Gainesville, USA}}{Aug 2025 -- Present}
+      {Graduate Research Assistant}{}
+
+    \resumeSubheading
+      {Monolithic Power System (MPS), \textmd{Kirkland, USA}}{Aug 2025 -- Present}
+      {AI Researcher}{}
+
+    \resumeSubheading
+      {Ulkasemi Inc., \textmd{Dhaka, Bangladesh}}{Aug 2024 -- Sep 2024}
+      {Design Verification Engineer}{Silicon Engineering Department}
+  \resumeSubHeadingListEnd
+
+%-----------HIGHLIGHTED PROJECTS-----------------
+\section{HIGHLIGHTED PROJECTS}
+  \resumeSubHeadingListStart
+    \item\small{
+      \textbf{Bring Circuit to Life} $|$ \emph{Computer Vision, LLM} \hfill \href{https://github.com/touhid314/bring-circuit-to-life}{[GitHub]} \\
+      A first-of-its-kind circuit simulator that brings circuit schematic image to life using Computer Vision \& LLM, talk with the circuit, simulate the circuit in place, right on the image.
+    }
+    \item\small{
+      \textbf{tauSpice} $|$ \emph{MATLAB, Modified Nodal Analysis(MNA), Netlist Parsing} \hfill \href{https://github.com/touhid314/tauSpice}{[GitHub]} \\
+      A SPICE-like circuit simulator with support for both steady state and transient analysis. Supported components include capacitor, inductor, current controlled current source, sinusoidal voltage source and 9 others.
+    }
+    \item\small{
+      \textbf{Coursera Downloader} $|$ \emph{Python, GUI, Web Scraper} \hfill \href{https://github.com/touhid314/Coursera-Downloader}{[GitHub]} / \href{https://coursera-downloader.rf.gd/}{[Site]} \\
+      A GUI based windows software made for mass downloading of Coursera course contents with ease.
+    }
+    \item\small{
+      \textbf{Spidercam with live camera stream} $|$ \emph{C++, Embedded System} \hfill \href{https://github.com/touhid314/Spidercam-with-live-camera-stream}{[GitHub]} \\
+      Developed a Spidercam system with a live streaming camera. 4 motors precisely maneuver the Spidercam in 3D space. A camera module live streams video data through an asynchronous TCP web server.
+    }
+    \item\small{
+      \textbf{Real time face recognition system} $|$ \emph{MATLAB, SVM, KNN} \hfill \href{https://github.com/touhid314/Real-time-face-recognition-with-ML}{[GitHub]} \\
+      Implemented using Discrete wavelet transform, SVM, KNN, and image processing techniques in MATLAB.
+    }
+    \item\small{
+      \textbf{HTTP Server Implementation} $|$ \emph{C++, Client-Server Architecture} \hfill \href{https://github.com/touhid314/Basic-HTTP-Server}{[GitHub]} \\
+      Implementation of a HTTP server from scratch using C++.
+    }
+  \resumeSubHeadingListEnd
+
+%-----------STANDARDIZED TEST SCORE-----------------
+\section{STANDARDIZED TEST SCORE}
+  \resumeSubHeadingListStart
+    \item\small{
+      \textbf{TOEFL iBT} $|$ \emph{Score: 109/120} \hfill Oct 2024 \\
+      Reading: 30/30, Listening: 30/30, Speaking: 25/30, Writing: 24/30
+    }
+  \resumeSubHeadingListEnd
+
+%-----------TECHNICAL SKILLS-----------------
+\section{TECHNICAL SKILLS}
+ \begin{itemize}[leftmargin=0.15in, label={}, itemsep=3pt]
+    \small{\item{
+     \textbf{Languages}{: C, C++, Python, MATLAB, JavaScript, SQL} \\
+     \textbf{Hardware Design}{: Verilog, SystemVerilog, ARM Assembly} \\
+     \textbf{Frameworks}{: PyTorch, Django} \\
+     \textbf{Software}{: PSpice, Cadence IUS, Simulink, AutoCAD, LaTeX, Microsoft Office} \\
+     \faGithub \ \textbf{GitHub Profile}: \url{https://github.com/touhid314}
+    }}
+ \end{itemize}
+
+%-----------REFERENCE-----------------
+\section{REFERENCE}
+  \resumeSubHeadingListStart
+    \item\small{
+      \textbf{Dr. Farimah Farahmandi} \\
+      Department of Electrical and Computer Engineering \\
+      University of Florida, Gainesville, FL, USA \\
+      \faEnvelope \ \href{mailto:farimah@ece.ufl.edu}{farimah@ece.ufl.edu}
+    }
+    \item\small{
+      \textbf{Dr. Mark Tehranipoor} \\
+      Department of Electrical and Computer Engineering \\
+      University of Florida, Gainesville, FL, USA \\
+      \faEnvelope \ \href{mailto:tehranipoor@ece.ufl.edu}{tehranipoor@ece.ufl.edu}
+    }
+    \item\small{
+      \textbf{Dr. Shaikh Anowarul Fattah} \\
+      Department of Electrical and Electronic Engineering \\
+      Bangladesh University of Engineering and Technology (BUET), Dhaka-1000, Bangladesh \\
+      \faPhone \ +88 01937 800 854, \faEnvelope \ \href{mailto:fattah@eee.buet.ac.bd}{fattah@eee.buet.ac.bd}
+    }
+  \resumeSubHeadingListEnd
+
+\end{document}
