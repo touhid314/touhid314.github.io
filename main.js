@@ -84,3 +84,62 @@ for (const player of document.querySelectorAll(".demo-player")) {
     updateSoundButton();
     button.hidden = false;
 }
+
+const timeline = document.querySelector(".month-timeline");
+const roles = [...timeline.querySelectorAll(".role-span")];
+function monthIndex(date) {
+    const [year, month] = date.split("-").map(Number);
+    return year * 12 + month - 1;
+}
+const today = new Date();
+const currentMonth = today.getFullYear() * 12 + today.getMonth();
+const ranges = roles.map(role => {
+    const [start, end] = role.querySelectorAll("time");
+    const startMonth = monthIndex(start.dateTime);
+    if (role.classList.contains("timeline-milestone")) return { start: startMonth, end: startMonth };
+    return { start: startMonth, end: end ? monthIndex(end.dateTime) : currentMonth };
+});
+const newest = Math.max(currentMonth, ...ranges.map(range => range.end));
+const oldest = Math.min(...ranges.map(range => range.start));
+timeline.style.setProperty("--months", newest - oldest);
+const endpoints = new Set(ranges.flatMap(({ start, end }) => [start, end]));
+for (let month = newest; month >= oldest; month--) {
+    const date = new Date(Math.floor(month / 12), month % 12, 1);
+    const tick = document.createElement("div");
+    tick.className = "month-tick";
+    const label = date.toLocaleDateString("en-US", { month: "short", year: "numeric" });
+    tick.title = label;
+    if (endpoints.has(month) || month % 3 === 0) {
+        const text = document.createElement("span");
+        text.textContent = month === currentMonth ? "Present" : label;
+        tick.append(text);
+    }
+    timeline.querySelector(".month-axis").append(tick);
+}
+roles.forEach((role, index) => {
+    const { start, end } = ranges[index];
+    role.style.setProperty("--offset", newest - end);
+    role.style.setProperty("--duration", end - start);
+});
+timeline.classList.add("scaled");
+
+const projectGrid = document.querySelector(".project-cards");
+const projectCards = [...projectGrid.children];
+function packProjects() {
+    const style = getComputedStyle(projectGrid);
+    const columns = Number(style.getPropertyValue("--project-columns"));
+    const gap = parseFloat(style.columnGap);
+    const nextRow = Array(columns).fill(1);
+    projectCards.forEach((card, index) => {
+        const column = index % columns;
+        const height = Math.ceil(card.offsetHeight);
+        card.style.gridColumn = String(column + 1);
+        card.style.gridRow = nextRow[column] + " / span " + Math.max(1, height);
+        nextRow[column] += height + Math.round(gap);
+    });
+}
+projectGrid.classList.add("packed");
+packProjects();
+const projectObserver = new ResizeObserver(packProjects);
+projectCards.forEach(card => projectObserver.observe(card));
+window.addEventListener("resize", packProjects);
