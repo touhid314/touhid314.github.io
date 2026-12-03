@@ -102,6 +102,8 @@ const ranges = roles.map(role => {
 const newest = Math.max(currentMonth, ...ranges.map(range => range.end));
 const oldest = Math.min(...ranges.map(range => range.start));
 timeline.style.setProperty("--months", newest - oldest);
+const OPEN_END_MONTHS = 2;
+timeline.style.setProperty("--open-end", OPEN_END_MONTHS);
 const endpoints = new Set(ranges.flatMap(({ start, end }) => [start, end]));
 for (let month = newest; month >= oldest; month--) {
     const date = new Date(Math.floor(month / 12), month % 12, 1);
@@ -109,6 +111,8 @@ for (let month = newest; month >= oldest; month--) {
     tick.className = "month-tick";
     const label = date.toLocaleDateString("en-US", { month: "short", year: "numeric" });
     tick.title = label;
+    // The newest months fade out as dots instead of claiming an exact "Present".
+    if (newest - month < OPEN_END_MONTHS) tick.classList.add("open-end");
     if (endpoints.has(month) || month % 3 === 0) {
         const text = document.createElement("span");
         text.textContent = month === currentMonth ? "Present" : label;
@@ -120,6 +124,7 @@ roles.forEach((role, index) => {
     const { start, end } = ranges[index];
     role.style.setProperty("--offset", newest - end);
     role.style.setProperty("--duration", end - start);
+    if (!role.classList.contains("timeline-milestone") && role.querySelectorAll("time").length < 2) role.classList.add("ongoing");
 });
 timeline.classList.add("scaled");
 
