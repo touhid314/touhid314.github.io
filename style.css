@@ -1,8 +1,59 @@
 /* The framework and al-folio stylesheets own typography, colors, and link states. */
 [id] { scroll-margin-top: 5rem; }
 #about { display: flow-root; }
+#hero { position: relative; isolation: isolate; }
+.hero-particles {
+    position: absolute;
+    top: -2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 40rem; /* hero-particles.js stretches this to just below Research Interests / Education */
+    width: 100%;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.45;
+    background: var(--global-bg-color);
+    -webkit-mask-image: linear-gradient(to bottom, #000 85%, transparent);
+    mask-image: linear-gradient(to bottom, #000 85%, transparent);
+}
+.about-detail-card { background: color-mix(in srgb, var(--global-card-bg-color) 72%, transparent); }
+.hero-particles [data-container], .hero-particles canvas { width: 100%; height: 100%; display: block; }
+.hero-particles canvas { filter: grayscale(1); mix-blend-mode: multiply; }
+html[data-theme="dark"] .hero-particles canvas { filter: grayscale(1) invert(1); mix-blend-mode: screen; }
+@media (prefers-reduced-motion: reduce) { .hero-particles { display: none; } }
 #about .research-emphasis { font-weight: 400; }
 .profile img { aspect-ratio: 1; object-fit: cover; }
+#about .profile img { cursor: pointer; transition: transform .25s ease; }
+#about .profile img:hover { transform: scale(1.02); }
+#about .profile img.is-pulsing { animation: photo-pulse .6s ease-out; }
+@keyframes photo-pulse { 0% { transform: scale(.9); } 30% { transform: scale(1.08); } 60% { transform: scale(.98); } 100% { transform: scale(1.02); } }
+#about .profile { position: relative; }
+.photo-hint {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    padding: .3rem .75rem;
+    border-radius: 999px;
+    background: var(--global-text-color);
+    color: var(--global-bg-color);
+    font-size: .85rem;
+    font-weight: 500;
+    letter-spacing: .02em;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .15s ease;
+}
+.photo-hint.is-visible { opacity: 1; }
+.is-shattered .about-detail-card { overflow: visible; }
+.is-shattered { overflow-x: clip; }
+.is-shattered .shatter-char { pointer-events: none; }
+.text-gone .shatter-char { visibility: hidden; }
+.is-shattered .about-detail-card li { position: relative; list-style: none; }
+.shatter-bullet { position: absolute; left: -.95em; }
+.shatter-word { display: inline-block; white-space: nowrap; }
+.shatter-char { display: inline-block; color: inherit; white-space: pre; }
 #experience, #mylecture, #projects { margin-top: 2rem; }
 .project-card { margin-bottom: 1.25rem; }
 .timeline-content h3, .project-card h3 { font-size: 1.25rem; }
